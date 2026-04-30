@@ -1,0 +1,9 @@
+node_modules
+.env
+.railway
+coverage
+dist
+npm-debug.log*
+server-preview*.log
+prisma/*.db
+prisma/*.db-journal

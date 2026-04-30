@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ethara AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="scene" aria-hidden="true">
+      <div class="scene-grid"></div>
+      <div class="scene-card card-one"></div>
+      <div class="scene-card card-two"></div>
+      <div class="scene-card card-three"></div>
+    </div>
+    <main class="app-shell">
+      <section class="auth-panel" id="auth-panel">
+        <div class="intro-copy">
+          <p class="brand-mark">Ethara AI</p>
+          <h1>Track intelligent teamwork from punch in to task done.</h1>
+          <p class="lead">A dynamic AI-era workspace for secure access, team roles, task timing, and delivery analytics.</p>
+          <div class="feature-strip" aria-label="Key features">
+            <span>Auth</span>
+            <span>Teams</span>
+            <span>Tasks</span>
+            <span>Time</span>
+          </div>
+        </div>
+        <div class="auth-card">
+          <div class="card-heading">
+            <p class="eyebrow">Secure access</p>
+            <h2 id="auth-title">Welcome back</h2>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab active" id="login-tab" type="button">Login</button>
+            <button class="tab" id="signup-tab" type="button">Signup</button>
+          </div>
+          <form id="auth-form">
+            <label id="name-field">
+              Name
+              <input id="name" autocomplete="name" minlength="2" />
+            </label>
+            <label>
+              Email
+              <input id="email" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              Password
+              <input id="password" type="password" autocomplete="current-password" required minlength="8" />
+            </label>
+            <button class="primary" type="submit" id="auth-submit">Login</button>
+            <p class="message" id="auth-message"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="workspace hidden" id="workspace">
+        <header class="topbar">
+          <div>
+            <p class="brand-mark small">Ethara AI</p>
+            <h1 id="welcome">Ethara AI</h1>
+            <p class="lead compact">Monitor workload, task duration, completion speed, and live work sessions.</p>
+          </div>
+          <button class="ghost" id="logout" type="button">Logout</button>
+        </header>
+
+        <p class="banner hidden" id="app-message"></p>
+        <section class="time-console">
+          <div>
+            <p class="eyebrow">Work Session</p>
+            <h2 id="session-state">Not punched in</h2>
+            <p class="session-clock" id="session-clock">00:00:00</p>
+          </div>
+          <div class="time-actions">
+            <button class="pulse-button" id="punch-in" type="button">Punch In</button>
+            <button class="ghost danger-button" id="punch-out" type="button">Punch Out</button>
+          </div>
+          <div class="time-stat">
+            <span>Today</span>
+            <strong id="today-time">00:00:00</strong>
+          </div>
+          <div class="time-stat">
+            <span>Avg Task Time</span>
+            <strong id="avg-task-time">00:00:00</strong>
+          </div>
+        </section>
+        <section class="metrics" id="metrics"></section>
+
+        <section class="work-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Projects</h2>
+              <span class="panel-count" id="project-count">0</span>
+            </div>
+            <form class="compact-form" id="project-form">
+              <input id="project-name" placeholder="Project name" required />
+              <input id="project-description" placeholder="Description" />
+              <button type="submit">Create</button>
+            </form>
+            <div class="list" id="projects"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Tasks</h2>
+              <span class="panel-count" id="task-count">0</span>
+            </div>
+            <form class="compact-form" id="task-form">
+              <select id="task-project" required></select>
+              <input id="task-title" placeholder="Task title" required />
+              <select id="task-assignee">
+                <option value="">Unassigned</option>
+              </select>
+              <select id="task-status">
+                <option value="TODO">Todo</option>
+                <option value="IN_PROGRESS">In progress</option>
+                <option value="REVIEW">Review</option>
+                <option value="DONE">Done</option>
+              </select>
+              <select id="task-priority">
+                <option value="LOW">Low</option>
+                <option value="MEDIUM" selected>Medium</option>
+                <option value="HIGH">High</option>
+                <option value="URGENT">Urgent</option>
+              </select>
+              <input id="task-due" type="date" />
+              <button type="submit">Add task</button>
+            </form>
+            <div class="list" id="tasks"></div>
+          </div>
+        </section>
+
+        <section class="panel team-panel">
+          <div class="panel-title">
+            <h2>Team Management</h2>
+            <span class="panel-count" id="member-count">0</span>
+          </div>
+          <form class="compact-form team-form" id="member-form">
+            <select id="member-project" required></select>
+            <input id="member-email" type="email" placeholder="Member email" required />
+            <select id="member-role">
+              <option value="MEMBER">Member</option>
+              <option value="MANAGER">Manager</option>
+              <option value="ADMIN">Admin</option>
+            </select>
+            <button type="submit">Add member</button>
+          </form>
+          <div class="member-list" id="members"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
